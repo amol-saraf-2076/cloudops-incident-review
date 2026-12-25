@@ -1,0 +1,43 @@
+{
+  "alarm": {
+    "key": "arn:aws:cloudwatch:ap-south-1:000000000000:alarm:api-errors",
+    "event_id": "demo-01",
+    "team": "application",
+    "action": "open",
+    "at": "2026-06-01T08:00:00Z"
+  },
+  "requests": [
+    {
+      "role": "api",
+      "operation": "POST checkout",
+      "requests": 200,
+      "failures": 12,
+      "failure_pct": 6.0
+    }
+  ],
+  "slo": {
+    "state": "page",
+    "burn": {
+      "5": 19.999999999999982,
+      "60": 16.66666666666665
+    }
+  },
+  "gate": {
+    "promote": false,
+    "reasons": [
+      "review window 2"
+    ]
+  },
+  "recovery": {
+    "rpo": {
+      "seconds": 330.0,
+      "target_seconds": 300,
+      "met": false
+    },
+    "rto": {
+      "seconds": 1020.0,
+      "target_seconds": 1200,
+      "met": true
+    }
+  }
+}
