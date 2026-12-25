@@ -41,4 +41,8 @@ flowchart TD
     H --> F[Markdown shift handover]
 ```
 
-The bundled case runs independently. The portfolio-level replay.py checks the case against fresh outputs from the five sibling projects.
+The bundled case runs independently. The portfolio-level replay.py checks the case against fresh outputs from the four sibling projects and this repository’s API Gateway sample.
+
+## Reproduce the API Gateway findings
+
+Run `python triage.py` to aggregate the synthetic API Gateway access logs in access.jsonl. Of the 400 requests, 200 target POST /checkout and 12 of those return a server error. This gives a 6% error rate for the checkout route. GET /status has no failures. Routes with fewer than 100 requests or less than 5% server errors are excluded. Review low-volume routes separately.
