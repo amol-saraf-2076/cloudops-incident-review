@@ -9,7 +9,7 @@
   "requests": [
     {
       "role": "api",
-      "operation": "POST checkout",
+      "operation": "POST /checkout",
       "requests": 200,
       "failures": 12,
       "failure_pct": 6.0

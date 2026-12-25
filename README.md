@@ -16,7 +16,7 @@ Use Python 3.11 or newer with the standard library. The sample uses synthetic da
 
 - [ ] **application** — Acknowledge api-errors
 - [ ] **on-call** — Check impact and pause releases
-- [ ] **application** — Trace POST checkout (12 failures)
+- [ ] **application** — Trace POST /checkout (12 failures)
 - [ ] **release** — Hold canary and review window 2
 - [ ] **recovery** — Investigate missed RPO target
 ```
@@ -34,7 +34,7 @@ Start with customer impact, pause promotion and compare release timestamps with 
 ```mermaid
 flowchart TD
     A[CloudWatch alarm] --> H[Incident review]
-    B[Azure request analysis] --> H
+    B[API Gateway access logs] --> H
     C[SLO burn] --> H
     D[Canary gate] --> H
     E[Recovery scorecard] --> H
